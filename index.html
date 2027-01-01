@@ -1,351 +1,46 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4c1d95">
-<title>Masti Box</title>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Masti</title>
 <style>
-body{font-family:Arial;background:#2e1065;color:#fff;text-align:center;padding:15px}
-.box{background:#4c1d95;padding:18px;margin:15px auto;border-radius:16px;max-width:430px}
-button{padding:11px;margin:5px;border-radius:10px;border:none;background:#facc15;font-weight:bold;cursor:pointer}
-input,select,textarea{padding:10px;margin:5px;border-radius:8px;border:none;max-width:88%}
+body{font-family:Arial;background:#4c1d95;color:#fff;text-align:center;padding:15px}
+.box{background:#5b21b6;padding:18px;margin:15px auto;border-radius:16px;max-width:430px}
+button{padding:11px;margin:5px;border-radius:10px;border:none;background:#facc15;font-weight:bold}
+input{padding:10px;margin:5px;border-radius:8px;border:none;max-width:80%}
 #result{font-size:20px;margin:18px;min-height:50px;font-weight:bold}
-.card{width:58px;height:58px;font-size:26px}
-.meter{height:26px;background:#ddd;border-radius:15px;overflow:hidden}
-.meter div{height:100%;width:0;background:#ef4444;transition:1s}
-canvas{background:#fff;border-radius:12px;max-width:100%;touch-action:none}
-.left{text-align:left}
-</style>
-</head>
-<body>
-<h1>Masti Box</h1>
-<p>Score: <b id="score">0</b></p>
-<button onclick="installApp()">Install App</button>
-
+</style></head><body>
+<h1>🎉 Pocket Masti</h1>
 <div class="box">
-<button onclick="fortune()">Fortune</button><button onclick="dare()">Truth or Dare</button>
-<button onclick="lucky()">Lucky Number</button><button onclick="joke()">Joke</button>
-<button onclick="coin()">Coin Flip</button><button onclick="dice()">Dice</button>
-<button onclick="wyr()">Would You Rather</button><button onclick="spinLuck()">Spin Luck</button>
-<p id="result">Tap any button</p>
-<button onclick="shareWhatsApp()">Share on WhatsApp</button>
+<button onclick="show(jokes)">😂 Joke</button>
+<button onclick="show(fortunes)">🔮 Fortune</button>
+<button onclick="show(dares)">😈 Truth or Dare</button>
+<button onclick="lucky()">🍀 Lucky Number</button>
+<button onclick="coin()">🪙 Coin Flip</button>
+<button onclick="dice()">🎲 Dice</button>
+<button onclick="show(wyr)">🤔 Would You Rather</button>
+<p id="result">Tap any button 👆</p>
+<button onclick="share()">Share on WhatsApp</button>
 </div>
-
-<div class="box"><h2>Pair / Friendship %</h2>
-<input id="name1" placeholder="First name"><input id="name2" placeholder="Second name"><br>
-<button onclick="pairCalc('Pair')">Pair %</button><button onclick="pairCalc('Friendship')">Friendship %</button>
-<div class="meter"><div id="meterFill"></div></div><p id="pairResult"></p></div>
-
-<div class="box"><h2>Birth Date Future</h2>
-<input id="birthName" placeholder="Your name"><br><input id="birthDate" type="date"><br>
-<button onclick="birthFuture()">Mera Future Batao</button>
-<button onclick="zodiac()">Rashi + Rashifal</button>
-<button onclick="ageCalc()">Age Calculator</button>
-<p id="birthResult" class="left"></p></div>
-
-<div class="box"><h2>Name Wala Magic</h2>
-<input id="magicName" placeholder="Naam likho"><input id="magicName2" placeholder="Dusra naam"><br>
-<button onclick="nameMeaning()">Name Meaning</button><button onclick="babyName()">Baby Name</button>
-<button onclick="compliment()">Compliment</button><button onclick="roast()">Roast Karo 🔥</button>
-<button onclick="superpower()">Superpower</button><p id="magicResult"></p></div>
-
-<div class="box"><h2>Personality + Mood</h2>
-<input id="yourName" placeholder="Your name"><br>
-<button onclick="personality()">Personality</button><button onclick="mood()">Today Mood</button>
-<button onclick="future()">My Future</button><p id="personResult"></p></div>
-
-<div class="box"><h2>Kismat Wala</h2>
-<input id="kismatName" placeholder="Naam likho"><br>
-<button onclick="crushFinder()">Crush Finder</button><button onclick="shaadiKab()">Shaadi Kab?</button>
-<button onclick="ameerKab()">Ameer Kab?</button><button onclick="pastLife()">Past Life</button>
-<button onclick="lifeYears()">Kitne Saal Jiyoge</button><p id="kismatResult"></p></div>
-
-<div class="box"><h2>Kaun Zyada?</h2>
-<input id="dost1" placeholder="Pehla dost"><input id="dost2" placeholder="Dusra dost"><br>
-<button onclick="kaunZyada()">Compare Karo</button><button onclick="groupDare()">Group Dare</button>
-<p id="dostResult"></p></div>
-
-<div class="box"><h2>🎅 Secret Santa Pro</h2>
-<textarea id="santaNames" rows="6" style="width:90%" placeholder="Har line me ek naam"></textarea><br>
-<input id="santaBudget" type="number" placeholder="Budget Rs.">
-<input id="santaDate" type="date"><br>
-<button onclick="makeSanta()">Jodi Banao 🎁</button>
-<button onclick="santaNext()">Agla Banda Reveal Karo</button>
-<p id="santaResult" class="left"></p>
-<div id="santaReveal" style="font-size:22px;font-weight:bold;margin:10px"></div>
-<button onclick="santaHide()">Chhupao 🙈</button>
-<button onclick="santaShare()">WhatsApp Karo</button></div>
-
-<div class="box"><h2>🎁 Gift Ideas</h2>
-<input id="giftName" placeholder="Kiske liye hai?">
-<input id="giftAge" type="number" placeholder="Umar (age)"><br>
-<select id="giftInterest">
-<option value="any">Pasand: Kuch bhi</option><option value="game">Games</option>
-<option value="art">Art / Drawing</option><option value="tech">Tech / Gadget</option>
-<option value="food">Khana Peena</option><option value="sport">Sports</option>
-<option value="book">Books</option><option value="fashion">Style / Fashion</option></select>
-<select id="giftBudget">
-<option value="200">Rs.200 tak</option><option value="500" selected>Rs.500 tak</option>
-<option value="1000">Rs.1000 tak</option><option value="5000">Rs.5000 tak</option></select><br>
-<button onclick="giftIdeas()">Gift Ideas Do 🎁</button>
-<button onclick="giftShare()">WhatsApp Par Bhejo</button>
-<p id="giftResult" class="left"></p></div>
-
-<div class="box"><h2>Decision Maker</h2>
-<input id="opt1" placeholder="Option 1"><input id="opt2" placeholder="Option 2"><br>
-<button onclick="decide()">Faisla Karo</button><button onclick="ipl()">IPL Predictor</button>
-<p id="decideResult"></p></div>
-
-<div class="box"><h2>Poll Banao</h2>
-<input id="pollQ" placeholder="Sawal"><input id="pollA" placeholder="Option 1">
-<input id="pollB" placeholder="Option 2"><br>
-<button onclick="makePoll()">Poll Shuru</button><div id="pollArea"></div></div>
-
-<div class="box"><h2>Secret Message</h2>
-<input id="secretText" placeholder="Message likho"><br>
-<button onclick="encodeMsg()">Code Banao</button><button onclick="decodeMsg()">Code Kholo</button>
-<p id="secretResult" style="word-break:break-all"></p></div>
-
-<div class="box"><h2>Photo Magic + Frame</h2>
-<input type="file" accept="image/*" onchange="loadPhoto(event)"><br>
-<div style="position:relative;display:inline-block;max-width:100%;border:8px solid #facc15;border-radius:16px">
-<img id="photoImg" style="width:100%;border-radius:10px;display:block">
-<div id="sticker" style="position:absolute;top:30%;left:40%;font-size:60px"></div></div>
-<h3 id="frameText"></h3>
-<input id="frameName" placeholder="Photo par naam">
-<button onclick="applyFrame()">Naam Lagao</button><br>
-<button onclick="photoFilter('grayscale(1) contrast(1.2)')">Buddha Look</button>
-<button onclick="photoFilter('saturate(2) brightness(1.2)')">Bachcha Look</button>
-<button onclick="photoFilter('hue-rotate(90deg)')">Alien Look</button>
-<button onclick="photoFilter('none')">Normal</button><br>
-<button onclick="setSticker('😎')">😎</button><button onclick="setSticker('👑')">👑</button>
-<button onclick="setSticker('🎅')">🎅</button><button onclick="setSticker('')">Hatao</button></div>
-
-<div class="box"><h2>Name Wallpaper</h2>
-<input id="wallName" placeholder="Naam likho">
-<button onclick="makeWallpaper()">Wallpaper Banao</button><br>
-<canvas id="wallCanvas" width="360" height="640"></canvas><br>
-<a id="wallDownload" download="wallpaper.png"><button>Download</button></a></div>
-
-<div class="box"><h2>Voice Magic</h2>
-<button onclick="recordVoice()">Record Karo</button>
-<button onclick="playVoice(0.6)">Robot Awaz</button>
-<button onclick="playVoice(1.8)">Cartoon Awaz</button>
-<button onclick="playVoice(1)">Normal</button><p id="voiceResult"></p>
-<button onclick="speechToText()">Bol Ke Likho 🎤</button><p id="speechResult"></p>
-<input id="ttsText" placeholder="Kuch likho, app bolegi">
-<button onclick="speakText()">Bol Ke Sunao</button></div>
-
-<div class="box"><h2>Rock Paper Scissors</h2>
-<button onclick="rps('Rock')">Rock</button><button onclick="rps('Paper')">Paper</button>
-<button onclick="rps('Scissors')">Scissors</button><p id="rpsText"></p></div>
-
-<div class="box"><h2>Guess Number 1 to 10</h2>
-<input id="guess" type="number" placeholder="Your guess">
-<button onclick="guessGame()">Check</button><p id="guessResult"></p></div>
-
-<div class="box"><h2>Quick Quiz</h2>
-<p id="quizQ">Tap Start Quiz</p><button onclick="startQuiz()">Start Quiz</button><br>
-<input id="quizAns" placeholder="Your answer"><button onclick="checkQuiz()">Check</button>
-<p id="quizResult"></p></div>
-
-<div class="box"><h2>Math Challenge</h2>
-<p id="mathQ">30 second me kitne sahi?</p><button onclick="startMath()">Start</button><br>
-<input id="mathAns" type="number" placeholder="Answer"><button onclick="checkMath()">Check</button>
-<p id="mathResult"></p></div>
-
-<div class="box"><h2>Tap Challenge</h2>
-<button onclick="startTap()">Start</button><button onclick="tapCount()">TAP TAP</button>
-<p id="tapResult"></p></div>
-
-<div class="box"><h2>Catch the Star</h2>
-<div style="height:180px;position:relative;background:#2e1065;border-radius:12px">
-<button id="starBtn" onclick="catchStar()" style="position:absolute;left:40%;top:40%;font-size:24px">⭐</button></div>
-<p id="starResult">Star ko pakdo, 10 baar</p></div>
-
-<div class="box"><h2>Memory Game</h2>
-<div id="memoryBoard"></div><button onclick="startMemory()">New Game</button>
-<p id="memoryResult"></p></div>
-
-<div class="box"><h2>Snake Game</h2>
-<canvas id="snakeCanvas" width="300" height="300"></canvas><br>
-<button onclick="snakeDir(0,-1)">⬆</button><br>
-<button onclick="snakeDir(-1,0)">⬅</button><button onclick="startSnake()">Start</button>
-<button onclick="snakeDir(1,0)">➡</button><br>
-<button onclick="snakeDir(0,1)">⬇</button><p id="snakeResult"></p></div>
-
-<div class="box"><h2>Flappy Bird</h2>
-<canvas id="flappy" width="320" height="400" onclick="flap()"></canvas><br>
-<button onclick="startFlappy()">Start</button>
-<p id="flappyResult">Canvas par tap karke udao</p></div>
-
-<div class="box"><h2>2048 Game</h2>
-<div id="board2048" style="display:grid;grid-template-columns:repeat(4,65px);gap:6px;justify-content:center"></div><br>
-<button onclick="move2048('up')">⬆</button><br>
-<button onclick="move2048('left')">⬅</button><button onclick="start2048()">New Game</button>
-<button onclick="move2048('right')">➡</button><br>
-<button onclick="move2048('down')">⬇</button><p id="score2048"></p></div>
-
-<div class="box"><h2>Car Racing</h2>
-<canvas id="carCanvas" width="300" height="400"></canvas><br>
-<button onclick="moveCar(-1)">⬅</button><button onclick="startCar()">Start</button>
-<button onclick="moveCar(1)">➡</button><p id="carResult"></p></div>
-
-<div class="box"><h2>Tic Tac Toe</h2>
-<div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center"></div>
-<button onclick="startTTT()">New Game</button><p id="tttResult">Tum X ho</p></div>
-
-<div class="box"><h2>Hangman</h2>
-<p id="hangWord" style="font-size:28px;letter-spacing:5px"></p>
-<input id="hangLetter" maxlength="1" placeholder="Ek letter">
-<button onclick="guessLetter()">Guess</button><button onclick="startHangman()">New Word</button>
-<p id="hangResult"></p></div>
-
-<div class="box"><h2>Color Match</h2>
-<p>Shabd ka <b>rang</b> batao, shabd mat padho!</p>
-<h2 id="colorWord">START dabao</h2>
-<button onclick="startColor()">Start</button>
-<div id="colorBtns"></div><p id="colorResult"></p></div>
-
-<div class="box"><h2>Spin Wheel</h2>
-<canvas id="wheel" width="300" height="300" style="border-radius:50%"></canvas><br>
-<button onclick="spinWheel()">SPIN</button><p id="wheelResult"></p></div>
-
-<div class="box"><h2>BMI Calculator</h2>
-<input id="heightCm" type="number" placeholder="Height cm">
-<input id="weightKg" type="number" placeholder="Weight kg"><br>
-<button onclick="bmi()">BMI Check</button><p id="bmiResult"></p></div>
-
-<div class="box"><h2>Calculator</h2>
-<input id="calcInput" placeholder="Jaise 250+18% ya 45*12">
-<button onclick="calculate()">=</button><p id="calcResult"></p></div>
-
-<div class="box"><h2>Unit Converter</h2>
-<input id="unitVal" type="number" placeholder="Number">
-<select id="unitType">
-<option value="km">Km to Miles</option><option value="kg">Kg to Pounds</option>
-<option value="cm">Cm to Inches</option><option value="l">Liter to Gallon</option>
-<option value="c">Celsius to Fahrenheit</option></select>
-<button onclick="convertUnit()">Badlo</button><p id="unitResult"></p></div>
-
-<div class="box"><h2>Password + QR</h2>
-<button onclick="genPassword()">Strong Password Banao</button>
-<p id="passResult" style="word-break:break-all"></p>
-<input id="qrText" placeholder="Naam ya link likho">
-<button onclick="makeQR()">QR Banao</button><br>
-<img id="qrImg" style="width:180px;background:#fff;border-radius:10px"></div>
-
-<div class="box"><h2>Stopwatch + Timer</h2>
-<h2 id="watchTime">0.0</h2>
-<button onclick="startWatch()">Start</button><button onclick="stopWatch()">Stop</button>
-<button onclick="resetWatch()">Reset</button><br>
-<input id="timerSec" type="number" placeholder="Timer seconds">
-<button onclick="startTimer()">Timer Chalao</button><p id="timerResult"></p></div>
-
-<div class="box"><h2>Drawing Board</h2>
-<input type="color" id="drawColor" value="#ef4444">
-<button onclick="clearDraw()">Clear</button><br>
-<canvas id="drawCanvas" width="320" height="320"></canvas></div>
-
-<div class="box"><h2>Emoji Rain</h2>
-<button onclick="emojiRain()">Make it Rain</button>
-<p id="emojiBox" style="font-size:28px"></p></div>
-
+<div class="box"><h2>💘 Pair / Friendship %</h2>
+<input id="name1" placeholder="First name"><br>
+<input id="name2" placeholder="Second name"><br>
+<button onclick="pair()">Check %</button>
+<p id="pairResult"></p></div>
+<div class="box"><h2>✨ Naam Wala Magic</h2>
+<input id="magicName" placeholder="Naam likho"><br>
+<button onclick="magic()">Mera Future Batao</button>
+<p id="magicResult"></p></div>
 <script>
-let score=+localStorage.getItem("mastiScore")||0;
-let secret=Math.floor(Math.random()*10)+1,installPrompt;
-function scoreEl(){document.getElementById("score").innerText=score}
-function addScore(n){score+=n;localStorage.setItem("mastiScore",score);scoreEl()}
-scoreEl();
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
-function installApp(){installPrompt?installPrompt.prompt():alert("Chrome menu > Add to Home screen")}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function show(t){result.innerText=t}
-function nameSeed(n){let s=0;for(let i=0;i<n.length;i++)s+=n.toLowerCase().charCodeAt(i)*(i+3);return s}
-function fortune(){show(pick(["Great day ahead","Money luck is high","Big surprise coming","Success is near","Rest and recharge"]));addScore(1)}
-function dare(){show(pick(["Truth: Your biggest dream?","Dare: Dance 30 seconds","Truth: Who do you text most?","Dare: Funny voice for 1 minute"]));addScore(2)}
-function lucky(){show("Lucky number: "+(Math.floor(Math.random()*100)+1));addScore(1)}
-function joke(){show(pick(["Why did the phone go to school? To get smarter","I told my computer I need a break, it froze","Why do programmers hate nature? Too many bugs"]));addScore(1)}
-function coin(){show(pick(["Heads","Tails"]));addScore(1)}
-function dice(){show("Dice: "+(Math.floor(Math.random()*6)+1));addScore(1)}
-function wyr(){show(pick(["Fly or be invisible?","Rich or famous?","Beach or mountains?","Pizza or burger forever?"]));addScore(1)}
-function spinLuck(){
- let prize=pick(["10 Points","50 Points","Try Again","Jackpot 100 Points","5 Points"]);
- show(prize);addScore(prize.includes("100")?100:parseInt(prize)||0);
-}
-function pairCalc(type){
- let a=name1.value.trim().toLowerCase(),b=name2.value.trim().toLowerCase();
- if(!a||!b){pairResult.innerText="Dono naam likho";return}
- let text=[a,b].sort().join(""),sum=0;
- for(let i=0;i<text.length;i++)sum+=text.charCodeAt(i)*(i+1);
- let percent=type=="Friendship"?(sum*7)%101:sum%101;
- meterFill.style.width=percent+"%";
- pairResult.innerText=type+": "+percent+"% ❤️";
- show(name1.value+" + "+name2.value+" = "+type+" "+percent+"%");addScore(2);
-}
-function lifeNumber(date){
- let sum=date.replaceAll("-","").split("").reduce((a,b)=>a+ +b,0),life=sum;
- while(life>9)life=String(life).split("").reduce((a,b)=>a+ +b,0);
- return[life,sum];
-}
-function birthFuture(){
- let name=birthName.value.trim(),date=birthDate.value;
- if(!name||!date){birthResult.innerText="Naam aur birth date dono dalo";return}
- let x=lifeNumber(date),life=x[0],sum=x[1];
- let luckyNum=(sum+nameSeed(name))%100+1;
- let colors=["Red","Green","Blue","Yellow","Purple","Orange","Pink","White","Golden"];
- let days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
- let futures=["Tum leader banoge, log tumhari baat sunenge","Paise aur success dono aayenge","Creative kaam me bada naam hoga","Stable life, ghar me khushi rahegi","Travel aur naye dost life badal denge","Sab tumhe pasand karenge","Padhai me aage badhoge","Business me success milegi","Dusron ki help karke famous hoge"];
- birthResult.innerHTML="<b>"+name+"</b><br>Life Number: <b>"+life+"</b><br>Lucky Number: <b>"+luckyNum+"</b><br>Lucky Color: <b>"+colors[life-1]+"</b><br>Lucky Day: <b>"+days[(life+nameSeed(name))%7]+"</b><br>Future: "+futures[life-1];
- show(name+" ka Lucky Number "+luckyNum+" hai");addScore(3);
-}
-function zodiac(){
- let date=birthDate.value;
- if(!date){birthResult.innerText="Pehle birth date dalo";return}
- let d=new Date(date),m=d.getMonth()+1,day=d.getDate();
- let signs=[[19,"Capricorn / Makar"],[18,"Aquarius / Kumbh"],[20,"Pisces / Meen"],[19,"Aries / Mesh"],[20,"Taurus / Vrishabh"],[20,"Gemini / Mithun"],[22,"Cancer / Kark"],[22,"Leo / Singh"],[22,"Virgo / Kanya"],[22,"Libra / Tula"],[21,"Scorpio / Vrishchik"],[21,"Sagittarius / Dhanu"],[31,"Capricorn / Makar"]];
- let sign=day<=signs[m-1][0]?signs[m-1][1]:signs[m][1];
- birthResult.innerHTML="Rashi: <b>"+sign+"</b><br>Aaj ka Rashifal: "+pick(["Paise ka fayda hoga","Dost se achhi khabar milegi","Mehnat ka fal milega","Yatra ka yog hai","Sehat ka dhyan rakho","Naya kaam shuru karne ka din hai"]);
- addScore(2);
-}
-function ageCalc(){
- let date=birthDate.value;
- if(!date){birthResult.innerText="Pehle birth date dalo";return}
- let b=new Date(date),now=new Date();
- let years=now.getFullYear()-b.getFullYear(),months=now.getMonth()-b.getMonth(),days=now.getDate()-b.getDate();
- if(days<0){months--;days+=30}if(months<0){years--;months+=12}
- let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());
- if(next<now)next.setFullYear(now.getFullYear()+1);
- let left=Math.ceil((next-now)/86400000);
- birthResult.innerHTML="Umar: <b>"+years+" saal, "+months+" mahine, "+days+" din</b><br>Agla birthday <b>"+left+" din</b> me hai 🎂";
- addScore(2);
-}
-function nameMeaning(){
- let n=magicName.value.trim();
- if(!n){magicResult.innerText="Naam likho";return}
- let m={a:"Leader aur confident",b:"Dil ka achha",c:"Creative dimag",d:"Mehnati aur loyal",e:"Energy se bhara",f:"Doston ka dost",g:"Smart planner",h:"Khushmizaj",i:"Sapne dekhne wala",j:"Jeetne ki aadat wala",k:"Kind aur strong",l:"Lucky insaan",m:"Masti king/queen",n:"Naya sochne wala",o:"Original style",p:"Popular personality",q:"Shant dimag",r:"Royal nature",s:"Superstar quality",t:"Talented",u:"Unique",v:"Victory wala",w:"Wise",x:"X-factor wala",y:"Young energy",z:"Zabardast"};
- magicResult.innerText=n+" ka matlab: "+(m[n[0].toLowerCase()]||"Khaas insaan");addScore(2);
-}
-function babyName(){
- let a=magicName.value.trim(),b=magicName2.value.trim();
- if(!a||!b){magicResult.innerText="Dono naam likho";return}
- let baby=a.slice(0,Math.ceil(a.length/2))+b.slice(Math.floor(b.length/2));
- magicResult.innerText="Baby Name: "+baby[0].toUpperCase()+baby.slice(1).toLowerCase()+" 👶";addScore(2);
-}
-function compliment(){
- let n=magicName.value.trim()||"Dost";
- magicResult.innerText=pick([n+", tumhari smile se din ban jata hai",n+", tum group ki jaan ho",n+", tumhara dimag supercomputer hai",n+", tum jaisa dost naseeb walon ko milta hai"]);addScore(1);
-}
-function roast(){
- let n=magicName.value.trim()||"Bhai";
- let roasts=[
-  n+", tumhara dimag airplane mode par hai, signal hai par kaam kuch nahi karta",
-  n+", tum itne slow ho, snail ne tumhe overtake karke horn bhi bajaya tha",
-  n+", tumhari photo dekh ke phone ne khud brightness kam kar li",
-  n+", tum exam me itna blank chhodte ho, copy bhi sharma jati hai",
-  n+", tumhara confidence dekh ke Google bhi confuse ho jata hai, jawab hai hi nahi",
-  n+", tum itne lazy ho, sapne me bhi baithe rehte ho",
-  n+", tumhari baatein sun ke Alexa ne bhi bola, sorry samajh nahi aaya",
-  n+", tum mirror dekhte ho to mirror bolta hai, bhai aaj rehne de",
-  n+", tumhara luck itna kharab hai, coin toss me coin hi gayab ho jata hai",
-  n+", tum dance karte ho to floor bhi bolta hai, mujhe kyun tod rah
+var jokes=["Teacher: Homework kahan hai? Student: Sir, ghar par hai, main bhi wahi hona chahiye tha!","Pappu doctor ke paas gaya: Doctor sahab, mujhe bhoolne ki bimari hai. Doctor: Kab se hai? Pappu: Kya kab se hai?","WiFi band ho jaye to ghar wale aise dekhte hain jaise maine band kiya ho!","Exam me sabse mushkil sawal: Apna naam likho. Aur main wahi bhool gaya!","Mobile ki battery 1% par aise chalti hai jaise zindagi bhar chalegi!"];
+var fortunes=["Aaj tumhara din mast jayega!","Jald hi ek khushkhabri milegi!","Paise aane wale hain, taiyaar raho!","Koi purana dost yaad karega!","Aaj luck tumhare saath hai!"];
+var dares=["Truth: Apna sabse bada secret batao!","Dare: 10 second tak bandar ki acting karo!","Truth: Last time jhooth kab bola tha?","Dare: Bina hase 1 minute tak dost ko dekho!","Dare: Apna favourite gaana zor se gao!"];
+var wyr=["Hamesha pizza khaoge ya hamesha burger?","Udna chahoge ya gayab hona?","Bina mobile rahoge ya bina TV?","100 dost ya 1 best friend?","Pahad jaoge ya beach?"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function show(a){document.getElementById("result").innerText=pick(a);}
+function lucky(){document.getElementById("result").innerText="🍀 Tumhara lucky number hai: "+(Math.floor(Math.random()*100)+1);}
+function coin(){document.getElementById("result").innerText=Math.random()<0.5?"🪙 Heads aaya!":"🪙 Tails aaya!";}
+function dice(){document.getElementById("result").innerText="🎲 Dice par aaya: "+(Math.floor(Math.random()*6)+1);}
+function pair(){var a=document.getElementById("name1").value;var b=document.getElementById("name2").value;if(!a||!b){alert("Dono naam likho");return;}var n=(a.length*7+b.length*13)%101;document.getElementById("pairResult").innerText=a+" ❤️ "+b+" = "+n+"%";}
+function magic(){var n=document.getElementById("magicName").value;if(!n){alert("Naam likho");return;}document.getElementById("magicResult").innerText=n+", "+pick(fortunes);}
+function share(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("result").innerText));}
+</script></body></html>
