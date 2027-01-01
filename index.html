@@ -286,3 +286,46 @@ function resetWatch(){stopWatch();watchElapsed=0;watchTime.innerText="0.0";}
 function startTimer(){var sec=+timerSec.value||10;timerResult.innerText=sec+" second baki";var t=setInterval(function(){sec--;timerResult.innerText=sec+" second baki";if(sec<=0){clearInterval(t);timerResult.innerText="⏰ Time ho gaya!";speechSynthesis.speak(new SpeechSynthesisUtterance("Time ho gaya"));}},1000);}
 function share(){window.open("https://wa.me/?text="+encodeURIComponent(result.innerText));}
 </script></body></html>
+<script>
+var jokes=["Teacher: Homework kahan hai? Student: Ghar par!","WiFi band to sab mujhe dekhte hain!","Mobile 1% par zindagi bhar chalta hai!"];
+var fortunes=["Aaj din mast jayega!","Jald khushkhabri milegi!","Paise aane wale hain!"];
+var dares=["Truth: Sabse bada secret batao!","Dare: Bandar ki acting karo!","Dare: Gaana zor se gao!"];
+var wyr=["Pizza ya burger?","Udna ya gayab hona?","Pahad ya beach?"];
+var shayari=["Dosti me no sorry, no thank you.","Chand ko dekh kar muskurana, koi yaad kar raha hai."];
+var paheli=["Khane ke liye kharidi, khayi nahi jati? Plate","Ghar hai darwaza nahi? Anda"];
+var motivation=["Tum kar sakte ho!","Mehnat ka phal meetha hota hai."];
+var tongue=["Kaccha papad pakka papad 5 baar bolo!"];
+var compliment=["Tumhari smile best hai!","Tum doston ki jaan ho!"];
+var roast=["Tum itne slow ho, kachua overtake kar de!","Tumhara dimag loading par hai!"];
+var superpower=["Superpower: Gayab hona!","Superpower: Udna!","Superpower: Dimag padhna!"];
+var score=0;
+function addScore(n){score+=n;document.getElementById("score").innerText=score;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function show(a){result.innerText=pick(a);addScore(1);}
+function lucky(){result.innerText="Lucky: "+(Math.floor(Math.random()*100)+1);}
+function coin(){result.innerText=Math.random()<0.5?"Heads!":"Tails!";}
+function dice(){result.innerText="Dice: "+(Math.floor(Math.random()*6)+1);}
+function luckyColor(){result.innerText=pick(["Laal","Neela","Hara","Peela","Gulabi"]);}
+function spin(){result.innerText=pick(["10 Points","50 Points","100 Points","Jackpot!"]);}
+function ipl(){result.innerText="Jeetegi: "+pick(["CSK","MI","RCB","KKR","SRH","RR","DC","PBKS","LSG","GT"]);}
+function emojiRain(){result.innerText="🎉⭐😂🔥💘🎁🍀🎲🏆🌈";addScore(2);}
+function seed(n){var s=0;for(var i=0;i<n.length;i++)s+=n.toLowerCase().charCodeAt(i)*(i+3);return s;}
+function pair(){if(!name1.value||!name2.value)return alert("Dono naam likho");pairResult.innerText=name1.value+" ❤️ "+name2.value+" = "+(seed(name1.value+name2.value)%101)+"%";}
+function magic(){magicResult.innerText=(magicName.value||"Dost")+", "+pick(fortunes);}
+function nameMeaning(){magicResult.innerText=magicName.value+": "+pick(["Chamkta sitara","Bahadur","Sabka pyara","Buddhimaan"]);}
+function crush(){magicResult.innerText="Crush ka naam "+"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[seed(magicName.value)%26]+" se shuru hota hai 💘";}
+function shaadi(){magicResult.innerText="Shaadi "+(2027+seed(magicName.value)%12)+" me 💍";}
+function ameer(){magicResult.innerText=(22+seed(magicName.value)%25)+" saal me crorepati 💰";}
+function pastLife(){magicResult.innerText="Pichle janam me "+pick(["raja the","sipahi the","kalakar the","teacher the"]);}
+function life(){magicResult.innerText="Pure "+(85+seed(magicName.value||"x")%30)+" saal jiyoge 😄";}
+function rashi(){if(!birth.value)return alert("Date chuno");var m=+birth.value.split("-")[1];birthResult.innerText="Rashi: "+["Makar","Kumbh","Meen","Mesh","Vrishabh","Mithun","Kark","Singh","Kanya","Tula","Vrishchik","Dhanu"][m-1];}
+function age(){if(!birth.value)return alert("Date chuno");var d=new Date(birth.value),t=new Date();birthResult.innerText="Age lagbhag "+(t.getFullYear()-d.getFullYear())+" saal 🎂";}
+function babyName(){babyResult.innerText="Naya naam: "+bn1.value.slice(0,Math.ceil(bn1.value.length/2))+bn2.value.slice(Math.floor(bn2.value.length/2))+" 👶";}
+function decision(){decisionResult.innerText="Faisla: "+pick([opt1.value,opt2.value])+" ✅";}
+function encodeMsg(){secretResult.innerText=btoa(unescape(encodeURIComponent(secret.value)));}
+function decodeMsg(){try{secretResult.innerText=decodeURIComponent(escape(atob(secret.value)));}catch(e){secretResult.innerText="Sahi code nahi hai";}}
+function bmi(){var h=document.getElementById("height").value/100;bmiResult.innerText="BMI: "+(weight.value/(h*h)).toFixed(1);}
+function kaunZyada(){dostResult.innerHTML=["Smart","Lazy","Funny","Strong","Lucky","Stylish"].map(function(c){return c+": <b>"+pick([dost1.value,dost2.value])+"</b>";}).join("<br>");}
+function groupDare(){dostResult.innerText=pick(["Sab dance karo","Sab funny face photo lo","Sab ulta bolo 1 minute","Sab apna secret batao"]);}
+function share(){window.open("https://wa.me/?text="+encodeURIComponent(result.innerText));}
+  </script>
