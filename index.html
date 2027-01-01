@@ -18,6 +18,12 @@ input{padding:10px;margin:5px;border-radius:8px;border:none;max-width:80%}
 <button onclick="coin()">🪙 Coin Flip</button>
 <button onclick="dice()">🎲 Dice</button>
 <button onclick="show(wyr)">🤔 Would You Rather</button>
+<button onclick="show(shayari)">💌 Shayari</button>
+<button onclick="show(paheli)">🧠 Paheli</button>
+<button onclick="show(motivation)">💪 Motivation</button>
+<button onclick="show(tongue)">👅 Tongue Twister</button>
+<button onclick="color()">🎨 Lucky Colour</button>
+<button onclick="spin()">🎡 Spin</button>
 <p id="result">Tap any button 👆</p>
 <button onclick="share()">Share on WhatsApp</button>
 </div>
@@ -30,17 +36,28 @@ input{padding:10px;margin:5px;border-radius:8px;border:none;max-width:80%}
 <input id="magicName" placeholder="Naam likho"><br>
 <button onclick="magic()">Mera Future Batao</button>
 <p id="magicResult"></p></div>
+<div class="box"><h2>🎂 Age Calculator</h2>
+<input id="birthYear" type="number" placeholder="Janam ka saal, jaise 2015"><br>
+<button onclick="age()">Age Batao</button>
+<p id="ageResult"></p></div>
 <script>
-var jokes=["Teacher: Homework kahan hai? Student: Sir, ghar par hai, main bhi wahi hona chahiye tha!","Pappu doctor ke paas gaya: Doctor sahab, mujhe bhoolne ki bimari hai. Doctor: Kab se hai? Pappu: Kya kab se hai?","WiFi band ho jaye to ghar wale aise dekhte hain jaise maine band kiya ho!","Exam me sabse mushkil sawal: Apna naam likho. Aur main wahi bhool gaya!","Mobile ki battery 1% par aise chalti hai jaise zindagi bhar chalegi!"];
+var jokes=["Teacher: Homework kahan hai? Student: Sir, ghar par hai, main bhi wahi hona chahiye tha!","Pappu doctor ke paas gaya: Doctor sahab, mujhe bhoolne ki bimari hai. Doctor: Kab se hai? Pappu: Kya kab se hai?","WiFi band ho jaye to ghar wale aise dekhte hain jaise maine band kiya ho!","Exam me sabse mushkil sawal: Apna naam likho. Aur main wahi bhool gaya!","Mobile ki battery 1% par aise chalti hai jaise zindagi bhar chalegi!","Santa: Meri biwi kho gayi. Banta: Police ko bataya? Santa: Nahi, dhoondhne ka mann nahi hai!"];
 var fortunes=["Aaj tumhara din mast jayega!","Jald hi ek khushkhabri milegi!","Paise aane wale hain, taiyaar raho!","Koi purana dost yaad karega!","Aaj luck tumhare saath hai!"];
 var dares=["Truth: Apna sabse bada secret batao!","Dare: 10 second tak bandar ki acting karo!","Truth: Last time jhooth kab bola tha?","Dare: Bina hase 1 minute tak dost ko dekho!","Dare: Apna favourite gaana zor se gao!"];
 var wyr=["Hamesha pizza khaoge ya hamesha burger?","Udna chahoge ya gayab hona?","Bina mobile rahoge ya bina TV?","100 dost ya 1 best friend?","Pahad jaoge ya beach?"];
+var shayari=["Dosti me no sorry, no thank you, bas hamesha saath nibhana hai.","Chand ko dekh kar muskurana, koi tumhe yaad kar raha hai.","Zindagi choti hai, haste raho, mast raho.","Teri muskurahat hi meri sabse badi daulat hai."];
+var paheli=["Aisi kaun si cheez hai jo khane ke liye kharidi jati hai, par khayi nahi jati? Jawab: Plate","Ghar hai par darwaza nahi, jawab: Anda","Jo jitna bharta hai utna halka hota hai? Jawab: Gubbara","Bina pair ke daudti hai, bina muh ke bolti hai? Jawab: Ghadi"];
+var motivation=["Tum kar sakte ho, bas rukna mat!","Mehnat ka phal hamesha meetha hota hai.","Har din ek naya mauka hai.","Khud par bharosa rakho, jeet tumhari hai."];
+var tongue=["Kaccha papad, pakka papad, 5 baar bolo!","Chandu ke chacha ne chandu ki chachi ko chandi ke chammach se chatni chatayi!","Lal gend, neeli gend, 5 baar bolo!"];
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function show(a){document.getElementById("result").innerText=pick(a);}
 function lucky(){document.getElementById("result").innerText="🍀 Tumhara lucky number hai: "+(Math.floor(Math.random()*100)+1);}
 function coin(){document.getElementById("result").innerText=Math.random()<0.5?"🪙 Heads aaya!":"🪙 Tails aaya!";}
 function dice(){document.getElementById("result").innerText="🎲 Dice par aaya: "+(Math.floor(Math.random()*6)+1);}
+function color(){document.getElementById("result").innerText="🎨 Aaj ka lucky colour: "+pick(["Laal","Neela","Hara","Peela","Gulabi","Narangi"]);}
+function spin(){document.getElementById("result").innerText="🎡 Spin me mila: "+pick(["10 Points","50 Points","100 Points","Jackpot!","Ek aur chance","Sorry, kuch nahi"]);}
 function pair(){var a=document.getElementById("name1").value;var b=document.getElementById("name2").value;if(!a||!b){alert("Dono naam likho");return;}var n=(a.length*7+b.length*13)%101;document.getElementById("pairResult").innerText=a+" ❤️ "+b+" = "+n+"%";}
 function magic(){var n=document.getElementById("magicName").value;if(!n){alert("Naam likho");return;}document.getElementById("magicResult").innerText=n+", "+pick(fortunes);}
+function age(){var y=document.getElementById("birthYear").value;if(!y){alert("Saal likho");return;}document.getElementById("ageResult").innerText="Tumhari age hai lagbhag "+(2027-y)+" saal 🎂";}
 function share(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("result").innerText));}
 </script></body></html>
