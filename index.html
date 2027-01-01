@@ -58,6 +58,90 @@ function color(){document.getElementById("result").innerText="🎨 Aaj ka lucky 
 function spin(){document.getElementById("result").innerText="🎡 Spin me mila: "+pick(["10 Points","50 Points","100 Points","Jackpot!","Ek aur chance","Sorry, kuch nahi"]);}
 function pair(){var a=document.getElementById("name1").value;var b=document.getElementById("name2").value;if(!a||!b){alert("Dono naam likho");return;}var n=(a.length*7+b.length*13)%101;document.getElementById("pairResult").innerText=a+" ❤️ "+b+" = "+n+"%";}
 function magic(){var n=document.getElementById("magicName").value;if(!n){alert("Naam likho");return;}document.getElementById("magicResult").innerText=n+", "+pick(fortunes);}
-function age(){var y=document.getElementById("birthYear").value;if(!y){alert("Saal likho");return;}document.getElementById("ageResult").innerText="Tumhari age hai lagbhag "+(2027-y)+" saal 🎂";}
-function share(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("result").innerText));}
+function age(){var y=document.getElementById("birthYear").value;if(!y){alert("Saal likho");return;}document.getElementById("ageResult").innerText="Tumhari age hai lagbhag "+(2027-y)+" saal 🎂";}var ttt=[];
+function startTTT(){ttt=["","","","","","","","",""];tttBoard.innerHTML="";ttt.forEach(function(v,i){var b=document.createElement("button");b.style.height="70px";b.style.fontSize="30px";b.onclick=function(){playTTT(i,b);};tttBoard.appendChild(b);});tttResult.innerText="Tum X ho";}
+function tttWin(){var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var i=0;i<L.length;i++){var a=L[i];if(ttt[a[0]]&&ttt[a[0]]==ttt[a[1]]&&ttt[a[1]]==ttt[a[2]])return ttt[a[0]];}return ttt.indexOf("")<0?"Draw":null;}
+function playTTT(i,btn){if(ttt[i]||tttWin())return;ttt[i]="X";btn.innerText="X";if(tttWin()){tttResult.innerText=tttWin()=="Draw"?"Draw!":"Tum jeete 🎉";addScore(10);return;}var e=[];ttt.forEach(function(v,j){if(!v)e.push(j);});var m=pick(e);ttt[m]="O";tttBoard.children[m].innerText="O";if(tttWin())tttResult.innerText=tttWin()=="Draw"?"Draw!":"Computer jeeta";}
+startTTT();
+var hangAnswer="",hangShown=[],hangWrong=0;
+function startHangman(){hangAnswer=pick(["CRICKET","MANGO","SCHOOL","COMPUTER","ELEPHANT","GUITAR"]);hangShown=[];for(var i=0;i<hangAnswer.length;i++)hangShown.push("_");hangWrong=0;hangWord.innerText=hangShown.join(" ");hangResult.innerText="Galtiyan: 0 / 6";}
+function guessLetter(){var l=hangLetter.value.toUpperCase();hangLetter.value="";if(!l)return;if(hangAnswer.indexOf(l)>=0){for(var i=0;i<hangAnswer.length;i++)if(hangAnswer[i]==l)hangShown[i]=l;}else hangWrong++;hangWord.innerText=hangShown.join(" ");if(hangShown.indexOf("_")<0){hangResult.innerText="Jeet gaye 🎉";addScore(15);}else if(hangWrong>=6)hangResult.innerText="Word tha: "+hangAnswer;else hangResult.innerText="Galtiyan: "+hangWrong+" / 6";}
+startHangman();
+var mathA=0,mathB=0,mathScore=0,mathTime=0,mathTimer=null;
+function nextMath(){mathA=Math.floor(Math.random()*20)+1;mathB=Math.floor(Math.random()*20)+1;mathQ.innerText=mathA+" + "+mathB+" = ?";mathAns.value="";}
+function startMath(){mathScore=0;mathTime=30;nextMath();clearInterval(mathTimer);mathTimer=setInterval(function(){mathTime--;mathResult.innerText="Score: "+mathScore+" | Time: "+mathTime;if(mathTime<=0){clearInterval(mathTimer);mathResult.innerText="Time up! Score: "+mathScore;addScore(mathScore*2);}},1000);}
+function checkMath(){if(+mathAns.value==mathA+mathB)mathScore++;nextMath();}
+var starScore=0,starTime=0,starTimer=null;
+function startStar(){starScore=0;starTime=30;moveStar();clearInterval(starTimer);starTimer=setInterval(function(){starTime--;starResult.innerText="Score: "+starScore+" | Time: "+starTime;if(starTime<=0){clearInterval(starTimer);starResult.innerText="Time up! Score: "+starScore;addScore(starScore);}},1000);}
+function moveStar(){starBtn.style.marginLeft=Math.floor(Math.random()*200)+"px";starBtn.style.marginTop=Math.floor(Math.random()*60)+"px";}
+function catchStar(){if(starTime>0){starScore++;moveStar();}}
+var colorAnswer="",colorScore=0,colorTime=0,colorTimer=null;
+function startColor(){colorScore=0;colorTime=30;clearInterval(colorTimer);colorTimer=setInterval(function(){colorTime--;if(colorTime<=0){clearInterval(colorTimer);colorResult.innerText="Time up! Score: "+colorScore;addScore(colorScore*2);}},1000);nextColor();}
+function nextColor(){var cols=[["RED","red"],["BLUE","blue"],["GREEN","green"],["YELLOW","#eab308"],["PURPLE","purple"]];var w=pick(cols),ink=pick(cols);colorWord.innerText=w[0];colorWord.style.color=ink[1];colorAnswer=ink[0];colorBtns.innerHTML="";cols.forEach(function(c){var b=document.createElement("button");b.innerText=c[0];b.onclick=function(){if(c[0]==colorAnswer)colorScore++;colorResult.innerText="Score: "+colorScore+" | Time: "+colorTime;nextColor();};colorBtns.appendChild(b);});}var snake=[],snakeFood={},sdx=1,sdy=0,snakeTimer=null,snakeScore=0;
+function startSnake(){snake=[{x:7,y:7}];sdx=1;sdy=0;snakeScore=0;snakeFood={x:10,y:7};clearInterval(snakeTimer);snakeTimer=setInterval(drawSnake,180);}
+function snakeDir(x,y){if(sdx!=-x||sdy!=-y){sdx=x;sdy=y;}}
+function drawSnake(){var c=snakeCanvas.getContext("2d");var head={x:snake[0].x+sdx,y:snake[0].y+sdy};if(head.x<0||head.y<0||head.x>=15||head.y>=15){clearInterval(snakeTimer);snakeResult.innerText="Game Over! Score: "+snakeScore;addScore(snakeScore);return;}snake.unshift(head);if(head.x==snakeFood.x&&head.y==snakeFood.y){snakeScore++;snakeFood={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};}else snake.pop();c.fillStyle="#111";c.fillRect(0,0,300,300);c.fillStyle="red";c.fillRect(snakeFood.x*20,snakeFood.y*20,18,18);c.fillStyle="#22c55e";snake.forEach(function(p){c.fillRect(p.x*20,p.y*20,18,18);});snakeResult.innerText="Score: "+snakeScore;}
+var birdY=200,birdV=0,pipes=[],flappyTimer=null,flappyScore=0;
+function startFlappy(){birdY=200;birdV=0;pipes=[{x:320,gap:150}];flappyScore=0;clearInterval(flappyTimer);flappyTimer=setInterval(drawFlappy,30);}
+function flap(){birdV=-7;}
+function drawFlappy(){var c=flappy.getContext("2d");birdV+=0.45;birdY+=birdV;c.fillStyle="#38bdf8";c.fillRect(0,0,320,400);pipes.forEach(function(p){p.x-=3;c.fillStyle="#22c55e";c.fillRect(p.x,0,50,p.gap);c.fillRect(p.x,p.gap+110,50,400);if(p.x==60)flappyScore++;if(p.x<90&&p.x>10&&(birdY<p.gap||birdY>p.gap+110)){clearInterval(flappyTimer);flappyResult.innerText="Game Over! Score: "+flappyScore;addScore(flappyScore);}});if(pipes[pipes.length-1].x<170)pipes.push({x:320,gap:60+Math.random()*180});pipes=pipes.filter(function(p){return p.x>-60;});c.font="30px Arial";c.fillText("🐤",55,birdY);c.fillStyle="white";c.font="bold 22px Arial";c.fillText(flappyScore,150,35);if(birdY>400||birdY<0){clearInterval(flappyTimer);flappyResult.innerText="Game Over! Score: "+flappyScore;}}
+var carLane=1,enemies=[],carTimer=null,carScore=0;
+function startCar(){carLane=1;enemies=[];carScore=0;clearInterval(carTimer);carTimer=setInterval(drawCar,50);}
+function moveCar(d){carLane=Math.max(0,Math.min(2,carLane+d));}
+function drawCar(){var c=carCanvas.getContext("2d");c.fillStyle="#374151";c.fillRect(0,0,300,400);c.fillStyle="white";for(var y=0;y<400;y+=40){c.fillRect(98,y,4,22);c.fillRect(198,y,4,22);}if(Math.random()<0.04)enemies.push({lane:Math.floor(Math.random()*3),y:-50});enemies.forEach(function(e){e.y+=6;c.font="42px Arial";c.fillText("🚗",e.lane*100+28,e.y);if(e.lane==carLane&&e.y>300&&e.y<385){clearInterval(carTimer);carResult.innerText="Crash! Score: "+carScore;addScore(carScore);}});enemies=enemies.filter(function(e){if(e.y>420){carScore++;return false;}return true;});c.font="46px Arial";c.fillText("🏎️",carLane*100+25,380);carResult.innerText="Score: "+carScore;}
+var memFirst=null,memLock=false,memPairs=0;
+function startMemory(){var icons=["🍎","🍌","🍇","🍓","🍎","🍌","🍇","🍓"].sort(function(){return Math.random()-0.5;});memoryBoard.innerHTML="";memFirst=null;memPairs=0;icons.forEach(function(icon){var b=document.createElement("button");b.innerText="❓";b.style.height="65px";b.style.fontSize="28px";b.onclick=function(){if(memLock||b.innerText!="❓")return;b.innerText=icon;if(!memFirst){memFirst=b;}else if(memFirst.innerText==icon){memFirst=null;memPairs++;memoryResult.innerText="Jodi mili: "+memPairs+" / 4";if(memPairs==4){memoryResult.innerText="Jeet gaye 🎉";addScore(20);}}else{memLock=true;var a=memFirst;memFirst=null;setTimeout(function(){a.innerText="❓";b.innerText="❓";memLock=false;},700);}};memoryBoard.appendChild(b);});}
+startMemory();
+function share(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("result").innerText));}<div class="box"><h2>❌⭕ Tic Tac Toe</h2>
+<div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center"></div>
+<button onclick="startTTT()">New Game</button><p id="tttResult">Tum X ho</p></div>
+
+<div class="box"><h2>🔤 Hangman</h2>
+<p id="hangWord" style="font-size:28px;letter-spacing:5px"></p>
+<input id="hangLetter" maxlength="1" placeholder="Ek letter">
+<button onclick="guessLetter()">Guess</button>
+<button onclick="startHangman()">New Word</button>
+<p id="hangResult"></p></div>
+
+<div class="box"><h2>➗ Math Challenge</h2>
+<p id="mathQ" style="font-size:24px">Start dabao</p>
+<input id="mathAns" type="number" placeholder="Jawab">
+<button onclick="startMath()">Start</button>
+<button onclick="checkMath()">Check</button>
+<p id="mathResult"></p></div>
+
+<div class="box"><h2>⭐ Catch The Star</h2>
+<button id="starBtn" onclick="catchStar()" style="font-size:30px">⭐</button><br>
+<button onclick="startStar()">Start</button>
+<p id="starResult">30 second me kitne star pakdoge?</p></div>
+
+<div class="box"><h2>🎨 Color Match</h2>
+<p>Shabd ka rang batao, shabd mat padho!</p>
+<h2 id="colorWord">Start dabao</h2>
+<button onclick="startColor()">Start</button>
+<div id="colorBtns"></div><p id="colorResult"></p></div><div class="box"><h2>🐍 Snake Game</h2>
+<canvas id="snakeCanvas" width="300" height="300" style="background:#111;border-radius:10px"></canvas><br>
+<button onclick="snakeDir(0,-1)">⬆</button><br>
+<button onclick="snakeDir(-1,0)">⬅</button>
+<button onclick="startSnake()">Start</button>
+<button onclick="snakeDir(1,0)">➡</button><br>
+<button onclick="snakeDir(0,1)">⬇</button>
+<p id="snakeResult"></p></div>
+
+<div class="box"><h2>🐤 Flappy Bird</h2>
+<canvas id="flappy" width="320" height="400" onclick="flap()" style="background:#38bdf8;border-radius:10px"></canvas><br>
+<button onclick="startFlappy()">Start</button>
+<p id="flappyResult">Photo par tap karke udao</p></div>
+
+<div class="box"><h2>🏎️ Car Racing</h2>
+<canvas id="carCanvas" width="300" height="400" style="background:#374151;border-radius:10px"></canvas><br>
+<button onclick="moveCar(-1)">⬅</button>
+<button onclick="startCar()">Start</button>
+<button onclick="moveCar(1)">➡</button>
+<p id="carResult"></p></div>
+
+<div class="box"><h2>🃏 Memory Game</h2>
+<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,65px);gap:6px;justify-content:center"></div>
+<button onclick="startMemory()">New Game</button>
+<p id="memoryResult">Jodi milao</p></div>
 </script></body></html>
