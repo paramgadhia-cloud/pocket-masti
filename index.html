@@ -237,7 +237,7 @@ var ttt=[];
 function startTTT(){ttt=["","","","","","","","",""];tttBoard.innerHTML="";ttt.forEach(function(v,i){var b=document.createElement("button");b.style.height="70px";b.style.fontSize="30px";b.onclick=function(){playTTT(i,b);};tttBoard.appendChild(b);});tttResult.innerText="Tum X ho";}
 function tttWin(){var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var i=0;i<L.length;i++){var a=L[i];if(ttt[a[0]]&&ttt[a[0]]==ttt[a[1]]&&ttt[a[1]]==ttt[a[2]])return ttt[a[0]];}return ttt.indexOf("")<0?"Draw":null;}
 function playTTT(i,btn){if(ttt[i]||tttWin())return;ttt[i]="X";btn.innerText="X";if(tttWin()){tttResult.innerText=tttWin()=="Draw"?"Draw!":"Tum 
-startTTT();
+                                                                                            }startTTT();
 var hangAnswer="",hangShown=[],hangWrong=0;
 function startHangman(){hangAnswer=pick(["CRICKET","MANGO","SCHOOL","COMPUTER","ELEPHANT","GUITAR"]);hangShown=hangAnswer.split("").map(function(){return "_";});hangWrong=0;hangWord.innerText=hangShown.join(" ");hangResult.innerText="Galtiyan: 0 / 6";}
 function guessLetter(){var l=hangLetter.value.toUpperCase();hangLetter.value="";if(!l)return;if(hangAnswer.indexOf(l)>=0){for(var i=0;i<hangAnswer.length;i++)if(hangAnswer[i]==l)hangShown[i]=l;}else hangWrong++;hangWord.innerText=hangShown.join(" ");if(hangShown.indexOf("_")<0){hangResult.innerText="Jeet gaye 🎉";addScore(15);}else if(hangWrong>=6)hangResult.innerText="Word tha: "+hangAnswer;else hangResult.innerText="Galtiyan: "+hangWrong+" / 6";}
