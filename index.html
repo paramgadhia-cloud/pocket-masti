@@ -3,81 +3,260 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket Masti</title>
 <style>
-body{font-family:Arial;background:#4c1d95;color:#fff;text-align:center;padding:15px}
-.box{background:#5b21b6;padding:18px;margin:15px auto;border-radius:16px;max-width:430px}
-button{padding:11px;margin:5px;border-radius:10px;border:none;background:#facc15;font-weight:bold}
-input{padding:10px;margin:5px;border-radius:8px;border:none;max-width:80%}
-#result{font-size:20px;margin:18px;min-height:50px;font-weight:bold}
+body{font-family:Arial;background:#4c1d95;color:#fff;text-align:center;padding:12px}
+.box{background:#5b21b6;padding:16px;margin:14px auto;border-radius:16px;max-width:440px}
+button{padding:10px;margin:4px;border-radius:10px;border:none;background:#facc15;font-weight:bold}
+input,select,textarea{padding:10px;margin:4px;border-radius:8px;border:none;max-width:85%}
+canvas{background:#111;border-radius:10px;max-width:100%}
+#result{font-size:20px;min-height:48px;font-weight:bold}
 </style></head><body>
-<h1>🎉 Pocket Masti</h1>
-<div class="box">
-<button onclick="show(jokes)">😂 Joke</button>
-<button onclick="show(fortunes)">🔮 Fortune</button>
-<button onclick="show(dares)">😈 Truth or Dare</button>
-<button onclick="lucky()">🍀 Lucky Number</button>
-<button onclick="coin()">🪙 Coin Flip</button>
-<button onclick="dice()">🎲 Dice</button>
-<button onclick="show(wyr)">🤔 Would You Rather</button>
-<button onclick="show(shayari)">💌 Shayari</button>
-<button onclick="show(paheli)">🧠 Paheli</button>
-<button onclick="show(motivation)">💪 Motivation</button>
-<button onclick="show(tongue)">👅 Tongue Twister</button>
-<button onclick="color()">🎨 Lucky Colour</button>
-<button onclick="spin()">🎡 Spin</button>
-<p id="result">Tap any button 👆</p>
-<button onclick="share()">Share on WhatsApp</button>
-</div>
-<div class="box"><h2>💘 Pair / Friendship %</h2>
-<input id="name1" placeholder="First name"><br>
-<input id="name2" placeholder="Second name"><br>
-<button onclick="pair()">Check %</button>
-<p id="pairResult"></p></div>
+<h1>🎉 Pocket Masti</h1><p>Score: <b id="score">0</b></p>
+
+<div class="box"><h2>😂 Masti Buttons</h2>
+<button onclick="show(jokes)">Joke</button><button onclick="show(fortunes)">Fortune</button>
+<button onclick="show(dares)">Truth/Dare</button><button onclick="lucky()">Lucky Number</button>
+<button onclick="coin()">Coin</button><button onclick="dice()">Dice</button>
+<button onclick="show(wyr)">Would You Rather</button><button onclick="show(shayari)">Shayari</button>
+<button onclick="show(paheli)">Paheli</button><button onclick="show(motivation)">Motivation</button>
+<button onclick="show(tongue)">Tongue Twister</button><button onclick="luckyColor()">Lucky Colour</button>
+<button onclick="spin()">Spin</button><button onclick="show(compliment)">Compliment</button>
+<button onclick="show(roast)">Roast</button><button onclick="show(superpower)">Superpower</button>
+<button onclick="ipl()">IPL Predictor</button><button onclick="emojiRain()">Emoji Rain</button>
+<p id="result">Tap any button 👆</p><button onclick="share()">Share WhatsApp</button></div>
+
+<div class="box"><h2>💘 Love / Friendship %</h2>
+<input id="name1" placeholder="First name"><input id="name2" placeholder="Second name"><br>
+<button onclick="pair()">Check %</button><p id="pairResult"></p></div>
+
 <div class="box"><h2>✨ Naam Wala Magic</h2>
 <input id="magicName" placeholder="Naam likho"><br>
-<button onclick="magic()">Mera Future Batao</button>
-<p id="magicResult"></p></div>
-<div class="box"><h2>🎂 Age Calculator</h2>
-<input id="birthYear" type="number" placeholder="Janam ka saal, jaise 2015"><br>
-<button onclick="age()">Age Batao</button>
-<p id="ageResult"></p></div>
+<button onclick="magic()">Future</button><button onclick="nameMeaning()">Name Meaning</button>
+<button onclick="crush()">Crush Finder</button><button onclick="shaadi()">Shaadi Kab?</button>
+<button onclick="ameer()">Ameer Kab?</button><button onclick="pastLife()">Past Life</button>
+<button onclick="life()">Kitne Saal Jiyoge</button><p id="magicResult"></p></div>
+
+<div class="box"><h2>♈ Rashi + Age</h2><input id="birth" type="date"><br>
+<button onclick="rashi()">Rashi</button><button onclick="age()">Age</button><p id="birthResult"></p></div>
+
+<div class="box"><h2>👶 Baby Name + Decision</h2>
+<input id="bn1" placeholder="Pehla naam"><input id="bn2" placeholder="Dusra naam">
+<button onclick="babyName()">Naam Milao</button><p id="babyResult"></p>
+<input id="opt1" placeholder="Chai"><input id="opt2" placeholder="Coffee">
+<button onclick="decision()">Faisla Karo</button><p id="decisionResult"></p></div>
+
+<div class="box"><h2>🔐 Secret Message</h2><input id="secret" placeholder="Message / code"><br>
+<button onclick="encodeMsg()">Code Banao</button><button onclick="decodeMsg()">Code Kholo</button>
+<p id="secretResult" style="word-break:break-all"></p></div>
+
+<div class="box"><h2>⚖️ BMI</h2>
+<input id="height" type="number" placeholder="Height cm"><input id="weight" type="number" placeholder="Weight kg">
+<button onclick="bmi()">BMI</button><p id="bmiResult"></p></div>
+
+<div class="box"><h2>👥 Kaun Zyada + Group Dare</h2>
+<input id="dost1" placeholder="Pehla dost"><input id="dost2" placeholder="Dusra dost"><br>
+<button onclick="kaunZyada()">Compare</button><button onclick="groupDare()">Group Dare</button>
+<p id="dostResult"></p></div>
+
+<div class="box"><h2>🎅 Secret Santa Pro</h2>
+<textarea id="santaNames" rows="5" placeholder="Har line me ek naam"></textarea><br>
+<input id="santaBudget" type="number" placeholder="Budget Rs"><input id="santaDate" type="date"><br>
+<button onclick="makeSanta()">Jodi Banao</button><button onclick="santaNext()">Reveal</button>
+<button onclick="santaHide()">Chhupao</button><button onclick="santaShare()">WhatsApp Karo</button>
+<p id="santaResult"></p><div id="santaReveal" style="font-size:21px;font-weight:bold"></div></div>
+
+<div class="box"><h2>📊 Poll</h2>
+<input id="pollQ" placeholder="Sawal"><input id="pollA" placeholder="Option 1"><input id="pollB" placeholder="Option 2">
+<button onclick="makePoll()">Poll Shuru</button><div id="pollArea"></div></div>
+
+<div class="box"><h2>📸 Photo Magic + Frame</h2>
+<input type="file" accept="image/*" onchange="loadPhoto(event)"><br>
+<div style="position:relative;display:inline-block;max-width:100%">
+<img id="photo" style="width:100%;border-radius:12px;border:6px solid gold">
+<div id="sticker" style="position:absolute;top:35%;left:40%;font-size:60px"></div></div><br>
+<input id="frameName" placeholder="Photo par naam" oninput="frameText.innerText=this.value">
+<div id="frameText" style="font-size:24px;font-weight:bold"></div>
+<button onclick="photoFilter('grayscale(1) contrast(1.2)')">Buddha</button>
+<button onclick="photoFilter('saturate(2) brightness(1.2)')">Bachcha</button>
+<button onclick="photoFilter('hue-rotate(90deg)')">Alien</button>
+<button onclick="photoFilter('none')">Normal</button><br>
+<button onclick="sticker.innerText='😎'">😎</button><button onclick="sticker.innerText='👑'">👑</button>
+<button onclick="sticker.innerText='🎅'">🎅</button><button onclick="sticker.innerText=''">Hatao</button></div>
+
+<div class="box"><h2>🖼️ Name Wallpaper</h2>
+<input id="wallName" placeholder="Naam"><button onclick="makeWallpaper()">Banao</button><br>
+<canvas id="wallCanvas" width="360" height="640"></canvas><br>
+<a id="wallDownload" download="wallpaper.png"><button>Download</button></a></div>
+
+<div class="box"><h2>🎨 Drawing Board</h2>
+<canvas id="drawCanvas" width="320" height="320" style="background:#fff;touch-action:none"></canvas><br>
+<input id="drawColor" type="color" value="#ff0000">
+<button onclick="clearDraw()">Saaf Karo</button></div>
+
+<div class="box"><h2>🎤 Voice Magic</h2>
+<button onclick="recordVoice()">Record 4 Sec</button>
+<button onclick="playVoice(0.6)">Robot</button><button onclick="playVoice(1.8)">Cartoon</button>
+<button onclick="playVoice(1)">Normal</button><p id="voiceResult"></p>
+<button onclick="speechToText()">Bol Ke Likho</button><p id="speechResult"></p>
+<input id="ttsText" placeholder="Likho, app bolegi"><button onclick="speakText()">Bol Ke Sunao</button></div>
+
+<div class="box"><h2>❌⭕ Tic Tac Toe</h2>
+<div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center"></div>
+<button onclick="startTTT()">New Game</button><p id="tttResult"></p></div>
+
+<div class="box"><h2>🔤 Hangman</h2><p id="hangWord" style="font-size:28px;letter-spacing:5px"></p>
+<input id="hangLetter" maxlength="1" placeholder="Letter">
+<button onclick="guessLetter()">Guess</button><button onclick="startHangman()">New Word</button>
+<p id="hangResult"></p></div>
+
+<div class="box"><h2>➗ Math Challenge</h2><p id="mathQ" style="font-size:24px">Start dabao</p>
+<input id="mathAns" type="number" placeholder="Jawab">
+<button onclick="startMath()">Start</button><button onclick="checkMath()">Check</button>
+<p id="mathResult"></p></div>
+
+<div class="box"><h2>⭐ Catch The Star</h2>
+<button id="starBtn" onclick="catchStar()" style="font-size:30px">⭐</button><br>
+<button onclick="startStar()">Start</button><p id="starResult"></p></div>
+
+<div class="box"><h2>🎨 Color Match</h2><p>Shabd ka rang batao!</p>
+<h2 id="colorWord">Start dabao</h2><button onclick="startColor()">Start</button>
+<div id="colorBtns"></div><p id="colorResult"></p></div>
+
+<div class="box"><h2>🃏 Memory Game</h2>
+<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,65px);gap:6px;justify-content:center"></div>
+<button onclick="startMemory()">New Game</button><p id="memoryResult"></p></div>
+
+<div class="box"><h2>🐍 Snake</h2>
+<canvas id="snakeCanvas" width="300" height="300"></canvas><br>
+<button onclick="snakeDir(0,-1)">⬆</button><br>
+<button onclick="snakeDir(-1,0)">⬅</button><button onclick="startSnake()">Start</button>
+<button onclick="snakeDir(1,0)">➡</button><br><button onclick="snakeDir(0,1)">⬇</button>
+<p id="snakeResult"></p></div>
+
+<div class="box"><h2>🐤 Flappy Bird</h2>
+<canvas id="flappy" width="320" height="400" onclick="flap()" style="background:#38bdf8"></canvas><br>
+<button onclick="startFlappy()">Start</button><p id="flappyResult">Tap karke udao</p></div>
+
+<div class="box"><h2>🏎️ Car Racing</h2>
+<canvas id="carCanvas" width="300" height="400"></canvas><br>
+<button onclick="moveCar(-1)">⬅</button><button onclick="startCar()">Start</button>
+<button onclick="moveCar(1)">➡</button><p id="carResult"></p></div>
+
+<div class="box"><h2>🔢 2048</h2>
+<div id="board2048" style="display:grid;grid-template-columns:repeat(4,65px);gap:6px;justify-content:center"></div>
+<button onclick="move2048('up')">⬆</button><br>
+<button onclick="move2048('left')">⬅</button><button onclick="start2048()">New</button>
+<button onclick="move2048('right')">➡</button><br><button onclick="move2048('down')">⬇</button>
+<p id="score2048"></p></div>
+
+<div class="box"><h2>🧮 Calculator</h2>
+<input id="calcInput" placeholder="45*12 ya 250+18%"><button onclick="calculate()">=</button>
+<p id="calcResult"></p></div>
+
+<div class="box"><h2>🔄 Unit Converter</h2>
+<input id="unitVal" type="number" placeholder="Number">
+<select id="unitType"><option value="km">Km to Miles</option><option value="kg">Kg to Pounds</option>
+<option value="cm">Cm to Inches</option><option value="l">Liter to Gallon</option>
+<option value="c">Celsius to Fahrenheit</option></select>
+<button onclick="convertUnit()">Badlo</button><p id="unitResult"></p></div>
+
+<div class="box"><h2>🔑 Password + QR</h2>
+<button onclick="genPassword()">Password Banao</button><p id="passResult"></p>
+<input id="qrText" placeholder="Naam ya link"><button onclick="makeQR()">QR Banao</button><br>
+<img id="qrImg" style="width:180px;background:#fff;border-radius:10px"></div>
+
+<div class="box"><h2>⏱️ Stopwatch + Timer</h2><h2 id="watchTime">0.0</h2>
+<button onclick="startWatch()">Start</button><button onclick="stopWatch()">Stop</button>
+<button onclick="resetWatch()">Reset</button><br>
+<input id="timerSec" type="number" placeholder="Timer seconds">
+<button onclick="startTimer()">Timer</button><p id="timerResult"></p></div>
+
 <script>
-var jokes=["Teacher: Homework kahan hai? Student: Sir, ghar par hai, main bhi wahi hona chahiye tha!","Pappu doctor ke paas gaya: Doctor sahab, mujhe bhoolne ki bimari hai. Doctor: Kab se hai? Pappu: Kya kab se hai?","WiFi band ho jaye to ghar wale aise dekhte hain jaise maine band kiya ho!","Exam me sabse mushkil sawal: Apna naam likho. Aur main wahi bhool gaya!","Mobile ki battery 1% par aise chalti hai jaise zindagi bhar chalegi!","Santa: Meri biwi kho gayi. Banta: Police ko bataya? Santa: Nahi, dhoondhne ka mann nahi hai!"];
-var fortunes=["Aaj tumhara din mast jayega!","Jald hi ek khushkhabri milegi!","Paise aane wale hain, taiyaar raho!","Koi purana dost yaad karega!","Aaj luck tumhare saath hai!"];
-var dares=["Truth: Apna sabse bada secret batao!","Dare: 10 second tak bandar ki acting karo!","Truth: Last time jhooth kab bola tha?","Dare: Bina hase 1 minute tak dost ko dekho!","Dare: Apna favourite gaana zor se gao!"];
-var wyr=["Hamesha pizza khaoge ya hamesha burger?","Udna chahoge ya gayab hona?","Bina mobile rahoge ya bina TV?","100 dost ya 1 best friend?","Pahad jaoge ya beach?"];
-var shayari=["Dosti me no sorry, no thank you, bas hamesha saath nibhana hai.","Chand ko dekh kar muskurana, koi tumhe yaad kar raha hai.","Zindagi choti hai, haste raho, mast raho.","Teri muskurahat hi meri sabse badi daulat hai."];
-var paheli=["Aisi kaun si cheez hai jo khane ke liye kharidi jati hai, par khayi nahi jati? Jawab: Plate","Ghar hai par darwaza nahi, jawab: Anda","Jo jitna bharta hai utna halka hota hai? Jawab: Gubbara","Bina pair ke daudti hai, bina muh ke bolti hai? Jawab: Ghadi"];
-var motivation=["Tum kar sakte ho, bas rukna mat!","Mehnat ka phal hamesha meetha hota hai.","Har din ek naya mauka hai.","Khud par bharosa rakho, jeet tumhari hai."];
-var tongue=["Kaccha papad, pakka papad, 5 baar bolo!","Chandu ke chacha ne chandu ki chachi ko chandi ke chammach se chatni chatayi!","Lal gend, neeli gend, 5 baar bolo!"];
+var jokes=["Teacher: Homework kahan hai? Student: Ghar par!","WiFi band to sab mujhe dekhte hain!","Mobile 1% par zindagi bhar chalta hai!"];
+var fortunes=["Aaj din mast jayega!","Jald khushkhabri milegi!","Paise aane wale hain!"];
+var dares=["Truth: Sabse bada secret batao!","Dare: Bandar ki acting karo!","Dare: Gaana zor se gao!"];
+var wyr=["Pizza ya burger?","Udna ya gayab hona?","Pahad ya beach?"];
+var shayari=["Dosti me no sorry, no thank you.","Chand ko dekh kar muskurana, koi yaad kar raha hai."];
+var paheli=["Khane ke liye kharidi, khayi nahi jati? Plate","Ghar hai darwaza nahi? Anda"];
+var motivation=["Tum kar sakte ho!","Mehnat ka phal meetha hota hai."];
+var tongue=["Kaccha papad pakka papad 5 baar bolo!"];
+var compliment=["Tumhari smile best hai!","Tum doston ki jaan ho!"];
+var roast=["Tum itne slow ho, kachua overtake kar de!","Tumhara dimag loading par hai!"];
+var superpower=["Superpower: Gayab hona!","Superpower: Udna!","Superpower: Dimag padhna!"];
+var score=0;
+function addScore(n){score+=n;document.getElementById("score").innerText=score;}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function show(a){document.getElementById("result").innerText=pick(a);}
-function lucky(){document.getElementById("result").innerText="🍀 Tumhara lucky number hai: "+(Math.floor(Math.random()*100)+1);}
-function coin(){document.getElementById("result").innerText=Math.random()<0.5?"🪙 Heads aaya!":"🪙 Tails aaya!";}
-function dice(){document.getElementById("result").innerText="🎲 Dice par aaya: "+(Math.floor(Math.random()*6)+1);}
-function color(){document.getElementById("result").innerText="🎨 Aaj ka lucky colour: "+pick(["Laal","Neela","Hara","Peela","Gulabi","Narangi"]);}
-function spin(){document.getElementById("result").innerText="🎡 Spin me mila: "+pick(["10 Points","50 Points","100 Points","Jackpot!","Ek aur chance","Sorry, kuch nahi"]);}
-function pair(){var a=document.getElementById("name1").value;var b=document.getElementById("name2").value;if(!a||!b){alert("Dono naam likho");return;}var n=(a.length*7+b.length*13)%101;document.getElementById("pairResult").innerText=a+" ❤️ "+b+" = "+n+"%";}
-function magic(){var n=document.getElementById("magicName").value;if(!n){alert("Naam likho");return;}document.getElementById("magicResult").innerText=n+", "+pick(fortunes);}
-function age(){var y=document.getElementById("birthYear").value;if(!y){alert("Saal likho");return;}document.getElementById("ageResult").innerText="Tumhari age hai lagbhag "+(2027-y)+" saal 🎂";}var ttt=[];
+function show(a){result.innerText=pick(a);addScore(1);}
+function lucky(){result.innerText="🍀 Lucky: "+(Math.floor(Math.random()*100)+1);}
+function coin(){result.innerText=Math.random()<0.5?"🪙 Heads!":"🪙 Tails!";}
+function dice(){result.innerText="🎲 "+(Math.floor(Math.random()*6)+1);}
+function luckyColor(){result.innerText="🎨 "+pick(["Laal","Neela","Hara","Peela","Gulabi"]);}
+function spin(){result.innerText="🎡 "+pick(["10 Points","50 Points","100 Points","Jackpot!"]);}
+function ipl(){result.innerText="🏏 Jeetegi: "+pick(["CSK","MI","RCB","KKR","SRH","RR","DC","PBKS","LSG","GT"]);}
+function emojiRain(){result.innerText="🎉⭐😂🔥💘🎁🍀🎲🏆🌈";addScore(2);}
+function seed(n){var s=0;for(var i=0;i<n.length;i++)s+=n.toLowerCase().charCodeAt(i)*(i+3);return s;}
+function pair(){if(!name1.value||!name2.value)return alert("Dono naam likho");var p=seed(name1.value+name2.value)%101;pairResult.innerText=name1.value+" ❤️ "+name2.value+" = "+p+"% "+"❤️".repeat(Math.max(1,Math.round(p/20)));}
+function magic(){if(!magicName.value)return alert("Naam likho");magicResult.innerText=magicName.value+", "+pick(fortunes);}
+function nameMeaning(){if(!magicName.value)return alert("Naam likho");magicResult.innerText=magicName.value+": "+pick(["Chamkta sitara","Bahadur","Sabka pyara","Buddhimaan"]);}
+function crush(){if(!magicName.value)return alert("Naam likho");magicResult.innerText="Crush ka naam "+"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[seed(magicName.value)%26]+" se shuru hota hai 💘";}
+function shaadi(){if(!magicName.value)return alert("Naam likho");magicResult.innerText="Shaadi "+(2027+seed(magicName.value)%12)+" me 💍";}
+function ameer(){if(!magicName.value)return alert("Naam likho");magicResult.innerText=(22+seed(magicName.value)%25)+" saal me crorepati 💰";}
+function pastLife(){magicResult.innerText="Pichle janam me "+pick(["raja the","sipahi the","kalakar the","teacher the"])+" 👑";}
+function life(){magicResult.innerText="Pure "+(85+seed(magicName.value||"x")%30)+" saal jiyoge 😄";}
+function rashi(){if(!birth.value)return alert("Date chuno");var m=+birth.value.split("-")[1];var r=["Makar","Kumbh","Meen","Mesh","Vrishabh","Mithun","Kark","Singh","Kanya","Tula","Vrishchik","Dhanu"];birthResult.innerText="Rashi: "+r[m-1]+" "+pick(fortunes);}
+function age(){if(!birth.value)return alert("Date chuno");var d=new Date(birth.value),t=new Date();var y=t.getFullYear()-d.getFullYear();var next=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(next<t)next.setFullYear(t.getFullYear()+1);birthResult.innerText="Age lagbhag "+y+" saal, agla birthday "+Math.ceil((next-t)/86400000)+" din me 🎂";}
+function babyName(){if(!bn1.value||!bn2.value)return alert("Dono naam likho");babyResult.innerText="Naya naam: "+bn1.value.slice(0,Math.ceil(bn1.value.length/2))+bn2.value.slice(Math.floor(bn2.value.length/2))+" 👶";}
+function decision(){if(!opt1.value||!opt2.value)return alert("Dono option likho");decisionResult.innerText="Faisla: "+pick([opt1.value,opt2.value])+" ✅";}
+function encodeMsg(){secretResult.innerText=btoa(unescape(encodeURIComponent(secret.value)));}
+function decodeMsg(){try{secretResult.innerText=decodeURIComponent(escape(atob(secret.value)));}catch(e){secretResult.innerText="Sahi code nahi hai";}}
+function bmi(){var h=height.value/100;if(!h||!weight.value)return alert("Height weight likho");bmiResult.innerText="BMI: "+(weight.value/(h*h)).toFixed(1);}
+function kaunZyada(){if(!dost1.value||!dost2.value)return alert("Dono naam likho");dostResult.innerHTML=["Smart","Lazy","Funny","Strong","Lucky","Stylish"].map(function(c){return c+": <b>"+pick([dost1.value,dost2.value])+"</b>";}).join("<br>");}
+function groupDare(){dostResult.innerText=pick(["Sab dance karo","Sab funny face photo lo","Sab ulta bolo 1 minute","Sab apna secret batao"]);}
+var santaPairs=[],santaIndex=-1;
+function makeSanta(){var names=santaNames.value.split("\n").map(function(s){return s.trim();}).filter(Boolean);if(names.length<3)return santaResult.innerText="Kam se kam 3 naam, har line me ek";var rec;do{rec=names.slice().sort(function(){return Math.random()-0.5;});}while(rec.some(function(r,i){return r==names[i];}));santaPairs=names.map(function(n,i){return{from:n,to:rec[i]};});santaIndex=-1;santaReveal.innerText="";santaResult.innerText="✅ Jodi ban gayi! Budget Rs."+(santaBudget.value||500)+" Date: "+(santaDate.value||"25 Dec")+" Ab Reveal dabao.";}
+function santaNext(){if(!santaPairs.length)return santaResult.innerText="Pehle Jodi Banao";santaIndex++;if(santaIndex>=santaPairs.length){santaReveal.innerText="🎉 Sab ho gaya!";santaIndex=-1;return;}santaReveal.innerText=santaPairs[santaIndex].from+", gift dena hai: 🎁 "+santaPairs[santaIndex].to;}
+function santaHide(){santaReveal.innerText="🙈 Chhupa diya";}
+function santaShare(){if(santaIndex<0)return santaResult.innerText="Pehle Reveal karo";var p=santaPairs[santaIndex];window.open("https://wa.me/?text="+encodeURIComponent("🎅 Secret Santa: "+p.from+", tumhe "+p.to+" ko gift dena hai. Budget Rs."+(santaBudget.value||500)));}
+var pollVotes=[0,0];
+function makePoll(){pollVotes=[0,0];pollArea.innerHTML="<p><b>"+pollQ.value+"</b></p><button onclick='vote(0)'>"+pollA.value+" (0)</button><button onclick='vote(1)'>"+pollB.value+" (0)</button>";}
+function vote(i){pollVotes[i]++;var b=pollArea.querySelectorAll("button");b[0].innerText=pollA.value+" ("+pollVotes[0]+")";b[1].innerText=pollB.value+" ("+pollVotes[1]+")";}
+function loadPhoto(e){photo.src=URL.createObjectURL(e.target.files[0]);}
+function photoFilter(f){photo.style.filter=f;}
+function makeWallpaper(){var c=wallCanvas.getContext("2d");var g=c.createLinearGradient(0,0,0,640);g.addColorStop(0,pick(["#7c3aed","#db2777","#0284c7","#059669"]));g.addColorStop(1,"#111827");c.fillStyle=g;c.fillRect(0,0,360,640);c.fillStyle="white";for(var i=0;i<60;i++)c.fillRect(Math.random()*360,Math.random()*640,3,3);c.textAlign="center";c.font="bold 44px Arial";c.fillText(wallName.value||"Pocket Masti",180,320);c.font="24px Arial";c.fillText("⭐ Superstar ⭐",180,370);wallDownload.href=wallCanvas.toDataURL("image/png");}
+var drawing=false;
+function drawPos(e){var r=drawCanvas.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+drawCanvas.addEventListener("pointerdown",function(e){drawing=true;var p=drawPos(e);var c=drawCanvas.getContext("2d");c.beginPath();c.moveTo(p.x,p.y);});
+drawCanvas.addEventListener("pointermove",function(e){if(!drawing)return;var p=drawPos(e);var c=drawCanvas.getContext("2d");c.strokeStyle=drawColor.value;c.lineWidth=5;c.lineCap="round";c.lineTo(p.x,p.y);c.stroke();});
+drawCanvas.addEventListener("pointerup",function(){drawing=false;});
+function clearDraw(){drawCanvas.getContext("2d").clearRect(0,0,320,320);}
+var voiceBlob=null;
+function recordVoice(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var rec=new MediaRecorder(stream),chunks=[];rec.ondataavailable=function(e){chunks.push(e.data);};rec.onstop=function(){voiceBlob=URL.createObjectURL(new Blob(chunks));voiceResult.innerText="Record ho gaya!";};rec.start();voiceResult.innerText="Bolo... 4 second";setTimeout(function(){rec.stop();},4000);}).catch(function(){voiceResult.innerText="Mic permission do";});}
+function playVoice(rate){if(!voiceBlob)return voiceResult.innerText="Pehle record karo";var a=new Audio(voiceBlob);a.playbackRate=rate;a.preservesPitch=false;a.play();}
+function speechToText(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return speechResult.innerText="Chrome use karo";var r=new SR();r.lang="hi-IN";r.onresult=function(e){speechResult.innerText=e.results[0][0].transcript;};r.start();speechResult.innerText="Sun raha hu...";}
+function speakText(){var u=new SpeechSynthesisUtterance(ttsText.value||"Hello doston");u.lang="hi-IN";u.pitch=1.4;speechSynthesis.speak(u);}
+var ttt=[];
 function startTTT(){ttt=["","","","","","","","",""];tttBoard.innerHTML="";ttt.forEach(function(v,i){var b=document.createElement("button");b.style.height="70px";b.style.fontSize="30px";b.onclick=function(){playTTT(i,b);};tttBoard.appendChild(b);});tttResult.innerText="Tum X ho";}
 function tttWin(){var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var i=0;i<L.length;i++){var a=L[i];if(ttt[a[0]]&&ttt[a[0]]==ttt[a[1]]&&ttt[a[1]]==ttt[a[2]])return ttt[a[0]];}return ttt.indexOf("")<0?"Draw":null;}
 function playTTT(i,btn){if(ttt[i]||tttWin())return;ttt[i]="X";btn.innerText="X";if(tttWin()){tttResult.innerText=tttWin()=="Draw"?"Draw!":"Tum jeete 🎉";addScore(10);return;}var e=[];ttt.forEach(function(v,j){if(!v)e.push(j);});var m=pick(e);ttt[m]="O";tttBoard.children[m].innerText="O";if(tttWin())tttResult.innerText=tttWin()=="Draw"?"Draw!":"Computer jeeta";}
 startTTT();
 var hangAnswer="",hangShown=[],hangWrong=0;
-function startHangman(){hangAnswer=pick(["CRICKET","MANGO","SCHOOL","COMPUTER","ELEPHANT","GUITAR"]);hangShown=[];for(var i=0;i<hangAnswer.length;i++)hangShown.push("_");hangWrong=0;hangWord.innerText=hangShown.join(" ");hangResult.innerText="Galtiyan: 0 / 6";}
+function startHangman(){hangAnswer=pick(["CRICKET","MANGO","SCHOOL","COMPUTER","ELEPHANT","GUITAR"]);hangShown=hangAnswer.split("").map(function(){return "_";});hangWrong=0;hangWord.innerText=hangShown.join(" ");hangResult.innerText="Galtiyan: 0 / 6";}
 function guessLetter(){var l=hangLetter.value.toUpperCase();hangLetter.value="";if(!l)return;if(hangAnswer.indexOf(l)>=0){for(var i=0;i<hangAnswer.length;i++)if(hangAnswer[i]==l)hangShown[i]=l;}else hangWrong++;hangWord.innerText=hangShown.join(" ");if(hangShown.indexOf("_")<0){hangResult.innerText="Jeet gaye 🎉";addScore(15);}else if(hangWrong>=6)hangResult.innerText="Word tha: "+hangAnswer;else hangResult.innerText="Galtiyan: "+hangWrong+" / 6";}
 startHangman();
 var mathA=0,mathB=0,mathScore=0,mathTime=0,mathTimer=null;
 function nextMath(){mathA=Math.floor(Math.random()*20)+1;mathB=Math.floor(Math.random()*20)+1;mathQ.innerText=mathA+" + "+mathB+" = ?";mathAns.value="";}
-function startMath(){mathScore=0;mathTime=30;nextMath();clearInterval(mathTimer);mathTimer=setInterval(function(){mathTime--;mathResult.innerText="Score: "+mathScore+" | Time: "+mathTime;if(mathTime<=0){clearInterval(mathTimer);mathResult.innerText="Time up! Score: "+mathScore;addScore(mathScore*2);}},1000);}
+function startMath(){mathScore=0;mathTime=30;nextMath();clearInterval(mathTimer);mathTimer=setInterval(function(){mathTime--;mathResult.innerText="Score: "+mathScore+" Time: "+mathTime;if(mathTime<=0){clearInterval(mathTimer);mathResult.innerText="Time up! Score: "+mathScore;addScore(mathScore*2);}},1000);}
 function checkMath(){if(+mathAns.value==mathA+mathB)mathScore++;nextMath();}
 var starScore=0,starTime=0,starTimer=null;
-function startStar(){starScore=0;starTime=30;moveStar();clearInterval(starTimer);starTimer=setInterval(function(){starTime--;starResult.innerText="Score: "+starScore+" | Time: "+starTime;if(starTime<=0){clearInterval(starTimer);starResult.innerText="Time up! Score: "+starScore;addScore(starScore);}},1000);}
-function moveStar(){starBtn.style.marginLeft=Math.floor(Math.random()*200)+"px";starBtn.style.marginTop=Math.floor(Math.random()*60)+"px";}
+function startStar(){starScore=0;starTime=30;moveStar();clearInterval(starTimer);starTimer=setInterval(function(){starTime--;starResult.innerText="Score: "+starScore+" Time: "+starTime;if(starTime<=0){clearInterval(starTimer);addScore(starScore);}},1000);}
+function moveStar(){starBtn.style.marginLeft=Math.floor(Math.random()*200)+"px";}
 function catchStar(){if(starTime>0){starScore++;moveStar();}}
 var colorAnswer="",colorScore=0,colorTime=0,colorTimer=null;
 function startColor(){colorScore=0;colorTime=30;clearInterval(colorTimer);colorTimer=setInterval(function(){colorTime--;if(colorTime<=0){clearInterval(colorTimer);colorResult.innerText="Time up! Score: "+colorScore;addScore(colorScore*2);}},1000);nextColor();}
-function nextColor(){var cols=[["RED","red"],["BLUE","blue"],["GREEN","green"],["YELLOW","#eab308"],["PURPLE","purple"]];var w=pick(cols),ink=pick(cols);colorWord.innerText=w[0];colorWord.style.color=ink[1];colorAnswer=ink[0];colorBtns.innerHTML="";cols.forEach(function(c){var b=document.createElement("button");b.innerText=c[0];b.onclick=function(){if(c[0]==colorAnswer)colorScore++;colorResult.innerText="Score: "+colorScore+" | Time: "+colorTime;nextColor();};colorBtns.appendChild(b);});}var snake=[],snakeFood={},sdx=1,sdy=0,snakeTimer=null,snakeScore=0;
+function nextColor(){var cols=[["RED","red"],["BLUE","blue"],["GREEN","green"],["YELLOW","#eab308"],["PURPLE","purple"]];var w=pick(cols),ink=pick(cols);colorWord.innerText=w[0];colorWord.style.color=ink[1];colorAnswer=ink[0];colorBtns.innerHTML="";cols.forEach(function(c){var b=document.createElement("button");b.innerText=c[0];b.onclick=function(){if(c[0]==colorAnswer)colorScore++;colorResult.innerText="Score: "+colorScore+" Time: "+colorTime;nextColor();};colorBtns.appendChild(b);});}
+var memFirst=null,memLock=false,memPairs=0;
+function startMemory(){var icons=["🍎","🍌","🍇","🍓","🍎","🍌","🍇","🍓"].sort(function(){return Math.random()-0.5;});memoryBoard.innerHTML="";memFirst=null;memPairs=0;memoryResult.innerText="Jodi milao";icons.forEach(function(icon){var b=document.createElement("button");b.innerText="❓";b.style.height="65px";b.style.fontSize="28px";b.onclick=function(){if(memLock||b.innerText!="❓")return;b.innerText=icon;if(!memFirst)memFirst=b;else if(memFirst.innerText==icon){memFirst=null;memPairs++;memoryResult.innerText="Jodi: "+memPairs+" / 4";if(memPairs==4){memoryResult.innerText="Jeet gaye 🎉";addScore(20);}}else{memLock=true;var a=memFirst;memFirst=null;setTimeout(function(){a.innerText="❓";b.innerText="❓";memLock=false;},700);}};memoryBoard.appendChild(b);});}
+startMemory();
+var snake=[],snakeFood={},sdx=1,sdy=0,snakeTimer=null,snakeScore=0;
 function startSnake(){snake=[{x:7,y:7}];sdx=1;sdy=0;snakeScore=0;snakeFood={x:10,y:7};clearInterval(snakeTimer);snakeTimer=setInterval(drawSnake,180);}
 function snakeDir(x,y){if(sdx!=-x||sdy!=-y){sdx=x;sdy=y;}}
 function drawSnake(){var c=snakeCanvas.getContext("2d");var head={x:snake[0].x+sdx,y:snake[0].y+sdy};if(head.x<0||head.y<0||head.x>=15||head.y>=15){clearInterval(snakeTimer);snakeResult.innerText="Game Over! Score: "+snakeScore;addScore(snakeScore);return;}snake.unshift(head);if(head.x==snakeFood.x&&head.y==snakeFood.y){snakeScore++;snakeFood={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};}else snake.pop();c.fillStyle="#111";c.fillRect(0,0,300,300);c.fillStyle="red";c.fillRect(snakeFood.x*20,snakeFood.y*20,18,18);c.fillStyle="#22c55e";snake.forEach(function(p){c.fillRect(p.x*20,p.y*20,18,18);});snakeResult.innerText="Score: "+snakeScore;}
@@ -89,59 +268,21 @@ var carLane=1,enemies=[],carTimer=null,carScore=0;
 function startCar(){carLane=1;enemies=[];carScore=0;clearInterval(carTimer);carTimer=setInterval(drawCar,50);}
 function moveCar(d){carLane=Math.max(0,Math.min(2,carLane+d));}
 function drawCar(){var c=carCanvas.getContext("2d");c.fillStyle="#374151";c.fillRect(0,0,300,400);c.fillStyle="white";for(var y=0;y<400;y+=40){c.fillRect(98,y,4,22);c.fillRect(198,y,4,22);}if(Math.random()<0.04)enemies.push({lane:Math.floor(Math.random()*3),y:-50});enemies.forEach(function(e){e.y+=6;c.font="42px Arial";c.fillText("🚗",e.lane*100+28,e.y);if(e.lane==carLane&&e.y>300&&e.y<385){clearInterval(carTimer);carResult.innerText="Crash! Score: "+carScore;addScore(carScore);}});enemies=enemies.filter(function(e){if(e.y>420){carScore++;return false;}return true;});c.font="46px Arial";c.fillText("🏎️",carLane*100+25,380);carResult.innerText="Score: "+carScore;}
-var memFirst=null,memLock=false,memPairs=0;
-function startMemory(){var icons=["🍎","🍌","🍇","🍓","🍎","🍌","🍇","🍓"].sort(function(){return Math.random()-0.5;});memoryBoard.innerHTML="";memFirst=null;memPairs=0;icons.forEach(function(icon){var b=document.createElement("button");b.innerText="❓";b.style.height="65px";b.style.fontSize="28px";b.onclick=function(){if(memLock||b.innerText!="❓")return;b.innerText=icon;if(!memFirst){memFirst=b;}else if(memFirst.innerText==icon){memFirst=null;memPairs++;memoryResult.innerText="Jodi mili: "+memPairs+" / 4";if(memPairs==4){memoryResult.innerText="Jeet gaye 🎉";addScore(20);}}else{memLock=true;var a=memFirst;memFirst=null;setTimeout(function(){a.innerText="❓";b.innerText="❓";memLock=false;},700);}};memoryBoard.appendChild(b);});}
-startMemory();
-function share(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("result").innerText));}<div class="box"><h2>❌⭕ Tic Tac Toe</h2>
-<div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center"></div>
-<button onclick="startTTT()">New Game</button><p id="tttResult">Tum X ho</p></div>
-
-<div class="box"><h2>🔤 Hangman</h2>
-<p id="hangWord" style="font-size:28px;letter-spacing:5px"></p>
-<input id="hangLetter" maxlength="1" placeholder="Ek letter">
-<button onclick="guessLetter()">Guess</button>
-<button onclick="startHangman()">New Word</button>
-<p id="hangResult"></p></div>
-
-<div class="box"><h2>➗ Math Challenge</h2>
-<p id="mathQ" style="font-size:24px">Start dabao</p>
-<input id="mathAns" type="number" placeholder="Jawab">
-<button onclick="startMath()">Start</button>
-<button onclick="checkMath()">Check</button>
-<p id="mathResult"></p></div>
-
-<div class="box"><h2>⭐ Catch The Star</h2>
-<button id="starBtn" onclick="catchStar()" style="font-size:30px">⭐</button><br>
-<button onclick="startStar()">Start</button>
-<p id="starResult">30 second me kitne star pakdoge?</p></div>
-
-<div class="box"><h2>🎨 Color Match</h2>
-<p>Shabd ka rang batao, shabd mat padho!</p>
-<h2 id="colorWord">Start dabao</h2>
-<button onclick="startColor()">Start</button>
-<div id="colorBtns"></div><p id="colorResult"></p></div><div class="box"><h2>🐍 Snake Game</h2>
-<canvas id="snakeCanvas" width="300" height="300" style="background:#111;border-radius:10px"></canvas><br>
-<button onclick="snakeDir(0,-1)">⬆</button><br>
-<button onclick="snakeDir(-1,0)">⬅</button>
-<button onclick="startSnake()">Start</button>
-<button onclick="snakeDir(1,0)">➡</button><br>
-<button onclick="snakeDir(0,1)">⬇</button>
-<p id="snakeResult"></p></div>
-
-<div class="box"><h2>🐤 Flappy Bird</h2>
-<canvas id="flappy" width="320" height="400" onclick="flap()" style="background:#38bdf8;border-radius:10px"></canvas><br>
-<button onclick="startFlappy()">Start</button>
-<p id="flappyResult">Photo par tap karke udao</p></div>
-
-<div class="box"><h2>🏎️ Car Racing</h2>
-<canvas id="carCanvas" width="300" height="400" style="background:#374151;border-radius:10px"></canvas><br>
-<button onclick="moveCar(-1)">⬅</button>
-<button onclick="startCar()">Start</button>
-<button onclick="moveCar(1)">➡</button>
-<p id="carResult"></p></div>
-
-<div class="box"><h2>🃏 Memory Game</h2>
-<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,65px);gap:6px;justify-content:center"></div>
-<button onclick="startMemory()">New Game</button>
-<p id="memoryResult">Jodi milao</p></div>
+var grid2048=[];
+function start2048(){grid2048=[];for(var i=0;i<16;i++)grid2048.push(0);addTile();addTile();draw2048();}
+function addTile(){var e=[];grid2048.forEach(function(v,i){if(!v)e.push(i);});if(e.length)grid2048[pick(e)]=Math.random()<0.9?2:4;}
+function draw2048(){board2048.innerHTML="";grid2048.forEach(function(v){var d=document.createElement("div");d.innerText=v||"";d.style.cssText="height:65px;line-height:65px;border-radius:10px;font-weight:bold;font-size:22px;background:"+(v?"#facc15":"#2e1065")+";color:#111";board2048.appendChild(d);});score2048.innerText="Sabse bada: "+Math.max.apply(null,grid2048);}
+function slideRow(row){row=row.filter(function(v){return v;});for(var i=0;i<row.length-1;i++)if(row[i]==row[i+1]){row[i]*=2;row.splice(i+1,1);}while(row.length<4)row.push(0);return row;}
+function move2048(dir){var old=grid2048.join();for(var i=0;i<4;i++){var idx=(dir=="left"||dir=="right")?[i*4,i*4+1,i*4+2,i*4+3]:[i,i+4,i+8,i+12];var row=idx.map(function(j){return grid2048[j];});if(dir=="right"||dir=="down")row.reverse();row=slideRow(row);if(dir=="right"||dir=="down")row.reverse();idx.forEach(function(j,k){grid2048[j]=row[k];});}if(grid2048.join()!=old){addTile();draw2048();}}
+start2048();
+function calculate(){try{var exp=calcInput.value.replace(/(\d+)%/g,"($1/100)");if(!/^[0-9+\-*/(). ]+$/.test(exp))throw 0;calcResult.innerText="= "+eval(exp);}catch(e){calcResult.innerText="Sahi likho, jaise 45*12";}}
+function convertUnit(){var v=+unitVal.value;var map={km:[v*0.621,"miles"],kg:[v*2.205,"pounds"],cm:[v/2.54,"inches"],l:[v*0.264,"gallon"],c:[v*9/5+32,"°F"]};var r=map[unitType.value];unitResult.innerText=v+" = "+r[0].toFixed(2)+" "+r[1];}
+function genPassword(){var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%";var p="";for(var i=0;i<14;i++)p+=chars[Math.floor(Math.random()*chars.length)];passResult.innerText=p;}
+function makeQR(){qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(qrText.value||"Pocket Masti");}
+var watchStart=0,watchTimer=null,watchElapsed=0;
+function startWatch(){watchStart=Date.now()-watchElapsed;clearInterval(watchTimer);watchTimer=setInterval(function(){watchElapsed=Date.now()-watchStart;watchTime.innerText=(watchElapsed/1000).toFixed(1);},100);}
+function stopWatch(){clearInterval(watchTimer);}
+function resetWatch(){stopWatch();watchElapsed=0;watchTime.innerText="0.0";}
+function startTimer(){var sec=+timerSec.value||10;timerResult.innerText=sec+" second baki";var t=setInterval(function(){sec--;timerResult.innerText=sec+" second baki";if(sec<=0){clearInterval(t);timerResult.innerText="⏰ Time ho gaya!";speechSynthesis.speak(new SpeechSynthesisUtterance("Time ho gaya"));}},1000);}
+function share(){window.open("https://wa.me/?text="+encodeURIComponent(result.innerText));}
 </script></body></html>
